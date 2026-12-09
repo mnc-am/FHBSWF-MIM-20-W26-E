@@ -1,0 +1,74 @@
+name: pds-code-docstore
+
+# Drei Container: MongoDB, PostgreSQL und ein Runner, der die Messung startet.
+# Beide Datenbanken bekommen dieselben Grenzen: 2 CPU-Kerne und 2 GB RAM.
+
+services:
+  mongo:
+    image: mongo:7.0.45
+    container_name: pds-code-mongo
+    # Cache auf 0,5 GB begrenzt, damit MongoDB im 2-GB-Limit bleibt
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.5", "--bind_ip_all"]
+    cpus: 2.0
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    volumes:
+      - mongo-data:/data/db
+
+  postgres:
+    image: postgres:16.4
+    container_name: pds-code-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    # Speichereinstellungen passend zum 2-GB-Limit
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=512MB"
+      - "-c"
+      - "work_mem=64MB"
+      - "-c"
+      - "maintenance_work_mem=256MB"
+    cpus: 2.0
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bench"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  runner:
+    build:
+      context: .
+      dockerfile: docker/runner.Dockerfile
+    container_name: pds-code-runner
+    depends_on:
+      mongo:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_CONTAINER: pds-code-mongo
+      PG_DSN: postgresql://postgres:bench@postgres:5432/bench
+      PG_CONTAINER: pds-code-postgres
+    volumes:
+      - .:/work
+      # Nur fuer `docker stats` (RAM und CPU der Datenbank-Container).
+      # Ohne diese Zeile laeuft die Messung trotzdem, nur ohne RAM und CPU.
+      - /var/run/docker.sock:/var/run/docker.sock
+    working_dir: /work
+
+volumes:
+  mongo-data:
+  postgres-data:

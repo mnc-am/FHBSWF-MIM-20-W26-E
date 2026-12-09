@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "system": "mongo",
+    "mongodb_version": "7.0.45",
+    "index_mode": "optimized",
+    "date": "2026-12-09T19:12:31+00:00"
+  },
+  "sizes": {
+    "100000": {
+      "n": 100000,
+      "index_mode": "optimized",
+      "import_s": 8.944,
+      "index_build_s": {
+        "total": 3.453,
+        "indexes": {
+          "category": 1.251,
+          "attributes.color": 0.52,
+          "category_color_price_id": 0.556,
+          "tags": 1.126
+        }
+      },
+      "storage_mb": {
+        "data": 57.632,
+        "index": 7.465,
+        "total": 28.543
+      },
+      "queries": {
+        "point": {
+          "p50": 1.033,
+          "p95": 1.451,
+          "n": 10,
+          "raw": [
+            1.743,
+            1.032,
+            0.954,
+            1.095,
+            1.06,
+            0.95,
+            0.928,
+            0.936,
+            1.09,
+            1.035
+          ]
+        },
+        "color_all": {
+          "p50": 119.329,
+          "p95": 164.784,
+          "n": 10,
+          "raw": [
+            117.221,
+            111.411,
+            122.919,
+            161.312,
+            121.436,
+            112.767,
+            113.982,
+            115.764,
+            124.284,
+            167.625
+          ]
+        },
+        "multi_filter_top100": {
+          "p50": 1.689,
+          "p95": 2.3,
+          "n": 10,
+          "raw": [
+            2.526,
+            1.986,
+            2.023,
+            1.785,
+            1.679,
+            1.651,
+            1.698,
+            1.478,
+            1.507,
+            1.671
+          ]
+        },
+        "nested_length": {
+          "p50": 1353.865,
+          "p95": 1638.738,
+          "n": 10,
+          "raw": [
+            1390.626,
+            1484.728,
+            1296.426,
+            1317.105,
+            1237.004,
+            1638.761,
+            1484.165,
+            1300.293,
+            1275.653,
+            1638.711
+          ]
+        }
+      },
+      "resources": {
+        "query_probe": {
+          "mem_mb_max": 441.3,
+          "cpu_pct_mean": 26.2
+        }
+      },
+      "plans": {
+        "point": "IDHACK",
+        "color_all": "FETCH -> IXSCAN (attributes.color)",
+        "multi_filter_top100": "LIMIT -> PROJECTION_COVERED -> IXSCAN (category_color_price_id)",
+        "nested_length": "COLLSCAN"
+      }
+    }
+  }
+}

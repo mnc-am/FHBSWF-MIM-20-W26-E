@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "system": "postgres",
+    "version": "16.4 (Debian 16.4-1.pgdg120+2)",
+    "index_mode": "baseline",
+    "samples": 10,
+    "date": "2026-12-09T19:45:00+00:00"
+  },
+  "sizes": {
+    "10000": {
+      "n": 10000,
+      "index_mode": "baseline",
+      "import_s": 1.725,
+      "index_build_s": {
+        "total": 0,
+        "indexes": {}
+      },
+      "storage_mb": {
+        "data": 7.75,
+        "index": 0.234,
+        "total": 8.016
+      },
+      "resources": {
+        "mem_mb_max": 77.2,
+        "cpu_pct_mean": 39.1,
+        "samples": [
+          {
+            "probe": 1,
+            "mem_mb": 76.9,
+            "cpu_pct": 36.69
+          },
+          {
+            "probe": 2,
+            "mem_mb": 76.9,
+            "cpu_pct": 53.0
+          },
+          {
+            "probe": 3,
+            "mem_mb": 76.7,
+            "cpu_pct": 37.04
+          },
+          {
+            "probe": 4,
+            "mem_mb": 77.1,
+            "cpu_pct": 34.19
+          },
+          {
+            "probe": 5,
+            "mem_mb": 76.8,
+            "cpu_pct": 31.9
+          },
+          {
+            "probe": 6,
+            "mem_mb": 77.1,
+            "cpu_pct": 37.2
+          },
+          {
+            "probe": 7,
+            "mem_mb": 77.1,
+            "cpu_pct": 54.86
+          },
+          {
+            "probe": 8,
+            "mem_mb": 77.1,
+            "cpu_pct": 33.4
+          },
+          {
+            "probe": 9,
+            "mem_mb": 77.2,
+            "cpu_pct": 36.29
+          },
+          {
+            "probe": 10,
+            "mem_mb": 77.1,
+            "cpu_pct": 36.65
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "system": "postgres",
+    "postgres_version": "16.4 (Debian 16.4-1.pgdg120+2)",
+    "index_mode": "optimized",
+    "date": "2026-12-09T19:09:47+00:00"
+  },
+  "sizes": {
+    "10000": {
+      "n": 10000,
+      "index_mode": "optimized",
+      "import_s": 1.071,
+      "index_build_s": {
+        "total": 0.383,
+        "indexes": {
+          "products_doc_gin": 0.317,
+          "products_category_color_price_id": 0.066
+        }
+      },
+      "storage_mb": {
+        "data": 7.75,
+        "index": 5.039,
+        "total": 12.82
+      },
+      "queries": {
+        "point": {
+          "p50": 0.544,
+          "p95": 0.795,
+          "n": 10,
+          "raw": [
+            0.786,
+            0.803,
+            0.539,
+            0.628,
+            0.478,
+            0.557,
+            0.497,
+            0.549,
+            0.437,
+            0.507
+          ]
+        },
+        "color_all": {
+          "p50": 25.417,
+          "p95": 34.195,
+          "n": 10,
+          "raw": [
+            28.009,
+            25.272,
+            25.562,
+            23.818,
+            25.75,
+            24.749,
+            24.897,
+            24.196,
+            39.256,
+            25.983
+          ]
+        },
+        "multi_filter_top100": {
+          "p50": 1.188,
+          "p95": 1.579,
+          "n": 10,
+          "raw": [
+            1.681,
+            1.454,
+            1.352,
+            1.186,
+            1.306,
+            1.191,
+            1.03,
+            1.09,
+            1.066,
+            1.131
+          ]
+        },
+        "nested_length": {
+          "p50": 275.233,
+          "p95": 343.773,
+          "n": 10,
+          "raw": [
+            250.467,
+            283.276,
+            271.826,
+            322.9,
+            354.629,
+            330.505,
+            278.639,
+            261.788,
+            254.965,
+            250.598
+          ]
+        }
+      },
+      "resources": {
+        "query_probe": {
+          "mem_mb_max": 111.1,
+          "cpu_pct_mean": 39.7
+        }
+      },
+      "plans": {
+        "point": "Index Scan (products_pkey)",
+        "color_all": "Bitmap Heap Scan -> Bitmap Index Scan (products_doc_gin)",
+        "multi_filter_top100": "Limit -> Sort -> Bitmap Heap Scan -> Bitmap Index Scan (products_category_color_price_id)",
+        "nested_length": "Seq Scan"
+      }
+    }
+  }
+}

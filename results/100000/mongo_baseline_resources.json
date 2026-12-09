@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "system": "mongo",
+    "version": "7.0.45",
+    "index_mode": "baseline",
+    "samples": 10,
+    "date": "2026-12-09T19:47:07+00:00"
+  },
+  "sizes": {
+    "100000": {
+      "n": 100000,
+      "index_mode": "baseline",
+      "import_s": 15.141,
+      "index_build_s": {
+        "total": 0,
+        "indexes": {}
+      },
+      "storage_mb": {
+        "data": 57.632,
+        "index": 1.055,
+        "total": 20.145
+      },
+      "resources": {
+        "mem_mb_max": 539.4,
+        "cpu_pct_mean": 56.1,
+        "samples": [
+          {
+            "probe": 1,
+            "mem_mb": 520.9,
+            "cpu_pct": 60.17
+          },
+          {
+            "probe": 2,
+            "mem_mb": 393.1,
+            "cpu_pct": 66.24
+          },
+          {
+            "probe": 3,
+            "mem_mb": 396.8,
+            "cpu_pct": 47.08
+          },
+          {
+            "probe": 4,
+            "mem_mb": 392.7,
+            "cpu_pct": 28.05
+          },
+          {
+            "probe": 5,
+            "mem_mb": 392.9,
+            "cpu_pct": 31.45
+          },
+          {
+            "probe": 6,
+            "mem_mb": 392.9,
+            "cpu_pct": 155.06
+          },
+          {
+            "probe": 7,
+            "mem_mb": 393.0,
+            "cpu_pct": 43.03
+          },
+          {
+            "probe": 8,
+            "mem_mb": 539.4,
+            "cpu_pct": 87.93
+          },
+          {
+            "probe": 9,
+            "mem_mb": 393.0,
+            "cpu_pct": 27.99
+          },
+          {
+            "probe": 10,
+            "mem_mb": 392.9,
+            "cpu_pct": 13.83
+          }
+        ]
+      }
+    }
+  }
+}
