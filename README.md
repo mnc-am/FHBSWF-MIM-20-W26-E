@@ -2,20 +2,22 @@
 
 Umgebung: `compose.yaml` mit MongoDB 7.0.45, PostgreSQL 16.4 und einem
 Python-Runner (je Datenbank 2 CPU-Kerne, 2 GB RAM). Aufbau, Datenmodell und
-Workloads wie in Kapitel 2 und 3 der Projektarbeit (`../Projekt.md`).
+Workloads wie in Kapitel 2 und 3 der Projektarbeit (`../Projekt_w2fix.md`).
 
 ## Workloads
 
 | Nr. | Abfrage | PostgreSQL (JSONB) | MongoDB |
 |---|---|---|---|
 | W1 | Ein Produkt über die ID lesen | `WHERE id = %s` | `find_one({_id})` |
-| W2 | Alle Produkte mit Farbe „black" holen | `doc @> '{"attributes":{"color":"black"}}'` | `find({"attributes.color": "black"})` |
+| W2 | Alle Produkte mit Farbe „black" holen | `doc->'attributes'->>'color' = %s` | `find({"attributes.color": "black"})` |
 | W3 | Kategorie + Farbe + Preis 100–500, nach Preis sortiert, Top-100 | `ORDER BY price DESC LIMIT 100` | `sort({price:-1}).limit(100)` |
 | W4 | Alle Produkte mit Länge über 30 cm holen | `doc->'attributes'->'dimensions'->>'length_cm' > 30` | `find({"attributes.dimensions.length_cm": {"$gt": 30}})` |
 
-Indexe: Baseline = nur der Primärschlüssel. Optimiert = PostgreSQL GIN auf `doc`
-plus gemischter Index (Kategorie, Farbe, Preis); MongoDB Indexe auf `category`,
-`attributes.color`, `tags` plus gemischter Index (Kategorie, Farbe, Preis).
+Indexe: Baseline = nur der Primärschlüssel. Optimiert = PostgreSQL
+Ausdrucksindex auf `attributes.color` (`products_color`) plus gemischter Index
+(Kategorie, Farbe, Preis); MongoDB Index auf `attributes.color` plus
+gemischter Index (Kategorie, Farbe, Preis). Damit hat jedes System genau
+einen Index je Workload.
 
 Messprozedur je Lauf wie in Kapitel 3: Datenbank neu anlegen, CSV importieren,
 Indexe bauen, 20 Aufwärm-Abfragen je Workload, dann jeder Workload 10 Mal.

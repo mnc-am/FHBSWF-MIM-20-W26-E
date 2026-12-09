@@ -3,104 +3,131 @@
     "system": "postgres",
     "postgres_version": "16.4 (Debian 16.4-1.pgdg120+2)",
     "index_mode": "optimized",
-    "date": "2026-12-09T19:17:46+00:00"
+    "date": "2026-12-09T22:14:13+00:00"
   },
   "sizes": {
     "100000": {
       "n": 100000,
       "index_mode": "optimized",
-      "import_s": 10.521,
+      "import_s": 19.391,
       "index_build_s": {
-        "total": 4.466,
+        "total": 1.602,
         "indexes": {
-          "products_doc_gin": 3.637,
-          "products_category_color_price_id": 0.829
+          "products_color": 0.98,
+          "products_category_color_price_id": 0.622
         }
       },
       "storage_mb": {
         "data": 76.75,
-        "index": 40.18,
-        "total": 116.977
+        "index": 7.594,
+        "total": 84.391
       },
       "queries": {
         "point": {
-          "p50": 0.609,
-          "p95": 0.822,
+          "p50": 0.615,
+          "p95": 0.842,
           "n": 10,
           "raw": [
-            0.66,
-            0.841,
-            0.8,
-            0.546,
-            0.584,
-            0.627,
-            0.513,
-            0.578,
-            0.614,
-            0.605
+            0.851,
+            0.832,
+            0.57,
+            0.611,
+            0.747,
+            0.608,
+            0.559,
+            0.651,
+            0.574,
+            0.62
           ]
         },
         "color_all": {
-          "p50": 274.676,
-          "p95": 302.122,
+          "p50": 311.708,
+          "p95": 493.08,
           "n": 10,
           "raw": [
-            276.546,
-            279.657,
-            259.301,
-            274.674,
-            291.499,
-            274.678,
-            270.033,
-            266.834,
-            270.543,
-            310.813
+            365.869,
+            457.287,
+            522.366,
+            350.158,
+            276.681,
+            293.698,
+            272.425,
+            289.156,
+            329.719,
+            284.223
           ]
         },
         "multi_filter_top100": {
-          "p50": 6.108,
-          "p95": 11.08,
+          "p50": 7.554,
+          "p95": 10.44,
           "n": 10,
           "raw": [
-            10.428,
-            11.614,
-            6.567,
-            5.653,
-            5.877,
-            5.48,
-            5.684,
-            6.339,
-            5.64,
-            7.576
+            7.281,
+            8.696,
+            6.735,
+            7.827,
+            6.097,
+            6.201,
+            7.02,
+            7.901,
+            10.184,
+            10.649
           ]
         },
         "nested_length": {
-          "p50": 3254.344,
-          "p95": 3420.896,
+          "p50": 4280.596,
+          "p95": 4992.102,
           "n": 10,
           "raw": [
-            3153.668,
-            3033.629,
-            3428.56,
-            3183.22,
-            3395.293,
-            3328.952,
-            3107.702,
-            3325.468,
-            3008.219,
-            3411.53
+            4268.418,
+            4036.981,
+            5271.209,
+            4650.971,
+            3659.467,
+            4128.017,
+            4593.992,
+            3611.475,
+            4292.773,
+            4643.071
           ]
         }
       },
       "resources": {
         "query_probe": {
-          "mem_mb_max": 229.8,
-          "cpu_pct_mean": 83.6
+          "mem_mb_max": 194.7,
+          "cpu_pct_mean": 81.7,
+          "samples": [
+            {
+              "probe": 1,
+              "mem_mb": 194.7,
+              "cpu_pct": 101.03
+            },
+            {
+              "probe": 2,
+              "mem_mb": 194.3,
+              "cpu_pct": 76.57
+            },
+            {
+              "probe": 3,
+              "mem_mb": 194.4,
+              "cpu_pct": 71.46
+            },
+            {
+              "probe": 4,
+              "mem_mb": 194.3,
+              "cpu_pct": 77.51
+            },
+            {
+              "probe": 5,
+              "mem_mb": 194.4,
+              "cpu_pct": 82.02
+            }
+          ]
         }
       },
       "plans": {
         "point": "Index Scan (products_pkey)",
-        "color_all": "Bitmap Heap Scan -> Bitmap Index Scan (products_doc_gin)",
+        "color_all": "Bitmap Heap Scan -> Bitmap Index Scan (products_color)",
         "multi_filter_top100": "Limit -> Sort -> Bitmap Heap Scan -> Bitmap Index Scan (products_category_color_price_id)",
         "nested_length": "Seq Scan"
       }

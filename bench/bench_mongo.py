@@ -29,12 +29,14 @@ CONTAINER = os.environ.get("MONGO_CONTAINER", "pds-code-mongo")
 # Zusaetzliche Indexe im Modus "optimized". Im Modus "baseline" gibt es nur
 # den Index auf _id, den MongoDB immer anlegt.
 INDEXES = {
-    "category": [("category", ASCENDING)],                                 # W3
+    # Ein Index je Workload, wie in PostgreSQL: ein Feldindex fuer W2 und der
+    # Compound-Index fuer W3. Der frueher zusaetzliche Index auf category war
+    # Praefix des Compound-Index und damit immer redundant; ein Index auf tags
+    # hat keine Abfrage genutzt und nur Aufbauzeit und Groesse erhoeht.
     "attributes.color": [("attributes.color", ASCENDING)],                 # W2
     "category_color_price_id": [("category", ASCENDING),                   # W3
                                 ("attributes.color", ASCENDING),
                                 ("price", DESCENDING), ("_id", ASCENDING)],
-    "tags": [("tags", ASCENDING)],
 }
 
 COLOR_FILTER = {"attributes.color": DOC_QUERY["color"]}                    # W2

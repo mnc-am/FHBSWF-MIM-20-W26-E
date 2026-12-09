@@ -30,9 +30,12 @@ CONTAINER = os.environ.get("PG_CONTAINER", "pds-code-postgres")
 # Zusaetzliche Indexe im Modus "optimized". Im Modus "baseline" gibt es nur
 # den Primaerschluessel auf id.
 INDEXES = {
-    # GIN-Index ueber das ganze Dokument, hilft bei Abfragen mit @> (W2)
-    "products_doc_gin":
-        "CREATE INDEX products_doc_gin ON products USING gin (doc jsonb_path_ops)",
+    # Ausdrucks-Index auf genau ein Feld (attributes > color), hilft bei W2.
+    # Bewusst ein Btree und kein GIN ueber das ganze Dokument: so hat jedes
+    # System einen Index auf einem einzelnen Selektorfeld, mit demselben
+    # Index-Typ und derselben Maechtigkeit wie der MongoDB-Index.
+    "products_color":
+        "CREATE INDEX products_color ON products ((doc->'attributes'->>'color'))",
     # Gemischter Index ueber Kategorie, Farbe, Preis und id (W3)
     "products_category_color_price_id":
         "CREATE INDEX products_category_color_price_id ON products ("
@@ -42,9 +45,11 @@ INDEXES = {
 
 # W1: ein Produkt ueber die id lesen
 SQL_POINT = "SELECT doc FROM products WHERE id = %s"
-# W2: alle Produkte mit der Farbe black holen (@> heisst "enthaelt")
-SQL_COLOR = """SELECT doc FROM products
-WHERE doc @> '{"attributes": {"color": "black"}}'::jsonb"""
+# W2: alle Produkte mit der Farbe black holen. Bewusst ein Vergleich auf
+# Gleichheit eines Feldes (kein @>, also kein "enthaelt"): so ist es dieselbe
+# Abfrage wie in MongoDB und der Btree-Ausdrucks-Index kann sie bedienen.
+SQL_COLOR = "SELECT doc FROM products WHERE doc->'attributes'->>'color' = %s"
+COLOR_PARAMS = (DOC_QUERY["color"],)
 # W3: Kategorie + Farbe + Preisbereich, teuerste 100 zuerst
 SQL_MULTI = """SELECT id FROM products
 WHERE doc->>'category' = %s
@@ -79,7 +84,7 @@ def build_indexes(conn, index_mode: str) -> None:
 
 def plan(conn, sql: str, params=()) -> str:
     """Zeigt, wie PostgreSQL die Abfrage ausfuehrt (EXPLAIN), z. B.
-    'Bitmap Heap Scan -> Bitmap Index Scan (products_doc_gin)'."""
+    'Bitmap Heap Scan -> Bitmap Index Scan (products_color)'."""
     node = conn.execute("EXPLAIN (FORMAT JSON) " + sql, params).fetchone()[0][0]["Plan"]
     steps = []
     while node:
@@ -95,7 +100,8 @@ def build_queries(conn, n: int) -> dict:
     """Die vier Workloads als aufrufbare Funktionen."""
     return {
         "point": lambda: conn.execute(SQL_POINT, (n // 2,)).fetchone()[0],
-        "color_all": lambda: [row[0] for row in conn.execute(SQL_COLOR)],
+        "color_all": lambda: [row[0] for row in conn.execute(SQL_COLOR,
+                                                             COLOR_PARAMS)],
         "multi_filter_top100": lambda: [row[0] for row in
                                         conn.execute(SQL_MULTI, MULTI_PARAMS)],
         "nested_length": lambda: [row[0] for row in conn.execute(SQL_NESTED,
@@ -133,7 +139,7 @@ def main() -> None:
 
         plans = {
             "point": plan(conn, SQL_POINT, (n // 2,)),
-            "color_all": plan(conn, SQL_COLOR),
+            "color_all": plan(conn, SQL_COLOR, COLOR_PARAMS),
             "multi_filter_top100": plan(conn, SQL_MULTI, MULTI_PARAMS),
             "nested_length": plan(conn, SQL_NESTED, NESTED_PARAMS),
         }

@@ -4,77 +4,303 @@
     "version": "7.0.45",
     "index_mode": "baseline",
     "samples": 10,
-    "date": "2026-12-09T19:47:07+00:00"
+    "date": "2026-12-09T21:20:53+00:00"
   },
   "sizes": {
     "100000": {
       "n": 100000,
       "index_mode": "baseline",
-      "import_s": 15.141,
+      "import_s": 13.528,
       "index_build_s": {
         "total": 0,
         "indexes": {}
       },
       "storage_mb": {
         "data": 57.632,
-        "index": 1.055,
-        "total": 20.145
+        "index": 1.047,
+        "total": 21.738
       },
       "resources": {
-        "mem_mb_max": 539.4,
-        "cpu_pct_mean": 56.1,
+        "mem_mb_max": 553.8,
+        "cpu_pct_mean": 40.3,
         "samples": [
           {
             "probe": 1,
-            "mem_mb": 520.9,
-            "cpu_pct": 60.17
+            "mem_mb": 488.0,
+            "cpu_pct": 50.41
           },
           {
             "probe": 2,
-            "mem_mb": 393.1,
-            "cpu_pct": 66.24
+            "mem_mb": 395.2,
+            "cpu_pct": 24.54
           },
           {
             "probe": 3,
-            "mem_mb": 396.8,
-            "cpu_pct": 47.08
+            "mem_mb": 394.9,
+            "cpu_pct": 10.72
           },
           {
             "probe": 4,
-            "mem_mb": 392.7,
-            "cpu_pct": 28.05
+            "mem_mb": 553.8,
+            "cpu_pct": 133.81
           },
           {
             "probe": 5,
-            "mem_mb": 392.9,
-            "cpu_pct": 31.45
+            "mem_mb": 395.1,
+            "cpu_pct": 24.39
           },
           {
             "probe": 6,
-            "mem_mb": 392.9,
-            "cpu_pct": 155.06
+            "mem_mb": 395.2,
+            "cpu_pct": 12.25
           },
           {
             "probe": 7,
-            "mem_mb": 393.0,
-            "cpu_pct": 43.03
+            "mem_mb": 395.2,
+            "cpu_pct": 86.39
           },
           {
             "probe": 8,
-            "mem_mb": 539.4,
-            "cpu_pct": 87.93
+            "mem_mb": 395.2,
+            "cpu_pct": 19.48
           },
           {
             "probe": 9,
-            "mem_mb": 393.0,
-            "cpu_pct": 27.99
+            "mem_mb": 395.4,
+            "cpu_pct": 11.54
           },
           {
             "probe": 10,
-            "mem_mb": 392.9,
-            "cpu_pct": 13.83
+            "mem_mb": 395.0,
+            "cpu_pct": 29.92
           }
         ]
+      },
+      "workloads": {
+        "W1": {
+          "mem_mb_max": 543.6,
+          "cpu_pct_mean": 78.8,
+          "samples": [
+            {
+              "probe": 1,
+              "mem_mb": 380.0,
+              "cpu_pct": 47.97
+            },
+            {
+              "probe": 2,
+              "mem_mb": 379.9,
+              "cpu_pct": 150.62
+            },
+            {
+              "probe": 3,
+              "mem_mb": 379.8,
+              "cpu_pct": 48.24
+            },
+            {
+              "probe": 4,
+              "mem_mb": 379.7,
+              "cpu_pct": 47.08
+            },
+            {
+              "probe": 5,
+              "mem_mb": 543.6,
+              "cpu_pct": 160.51
+            },
+            {
+              "probe": 6,
+              "mem_mb": 379.8,
+              "cpu_pct": 46.09
+            },
+            {
+              "probe": 7,
+              "mem_mb": 379.8,
+              "cpu_pct": 47.95
+            },
+            {
+              "probe": 8,
+              "mem_mb": 534.4,
+              "cpu_pct": 143.83
+            },
+            {
+              "probe": 9,
+              "mem_mb": 379.9,
+              "cpu_pct": 47.88
+            },
+            {
+              "probe": 10,
+              "mem_mb": 379.9,
+              "cpu_pct": 47.33
+            }
+          ]
+        },
+        "W2": {
+          "mem_mb_max": 521.6,
+          "cpu_pct_mean": 54.2,
+          "samples": [
+            {
+              "probe": 1,
+              "mem_mb": 383.7,
+              "cpu_pct": 45.18
+            },
+            {
+              "probe": 2,
+              "mem_mb": 521.6,
+              "cpu_pct": 85.9
+            },
+            {
+              "probe": 3,
+              "mem_mb": 383.6,
+              "cpu_pct": 43.75
+            },
+            {
+              "probe": 4,
+              "mem_mb": 383.6,
+              "cpu_pct": 40.33
+            },
+            {
+              "probe": 5,
+              "mem_mb": 470.1,
+              "cpu_pct": 65.88
+            },
+            {
+              "probe": 6,
+              "mem_mb": 383.6,
+              "cpu_pct": 48.69
+            },
+            {
+              "probe": 7,
+              "mem_mb": 383.5,
+              "cpu_pct": 47.31
+            },
+            {
+              "probe": 8,
+              "mem_mb": 383.2,
+              "cpu_pct": 45.74
+            },
+            {
+              "probe": 9,
+              "mem_mb": 383.7,
+              "cpu_pct": 68.87
+            },
+            {
+              "probe": 10,
+              "mem_mb": 383.7,
+              "cpu_pct": 49.86
+            }
+          ]
+        },
+        "W3": {
+          "mem_mb_max": 541.3,
+          "cpu_pct_mean": 132.0,
+          "samples": [
+            {
+              "probe": 1,
+              "mem_mb": 384.1,
+              "cpu_pct": 179.97
+            },
+            {
+              "probe": 2,
+              "mem_mb": 384.0,
+              "cpu_pct": 100.19
+            },
+            {
+              "probe": 3,
+              "mem_mb": 383.9,
+              "cpu_pct": 100.17
+            },
+            {
+              "probe": 4,
+              "mem_mb": 541.3,
+              "cpu_pct": 189.92
+            },
+            {
+              "probe": 5,
+              "mem_mb": 383.9,
+              "cpu_pct": 99.3
+            },
+            {
+              "probe": 6,
+              "mem_mb": 384.1,
+              "cpu_pct": 101.02
+            },
+            {
+              "probe": 7,
+              "mem_mb": 527.6,
+              "cpu_pct": 191.14
+            },
+            {
+              "probe": 8,
+              "mem_mb": 384.1,
+              "cpu_pct": 157.82
+            },
+            {
+              "probe": 9,
+              "mem_mb": 384.1,
+              "cpu_pct": 100.47
+            },
+            {
+              "probe": 10,
+              "mem_mb": 384.1,
+              "cpu_pct": 99.87
+            }
+          ]
+        },
+        "W4": {
+          "mem_mb_max": 395.6,
+          "cpu_pct_mean": 21.5,
+          "samples": [
+            {
+              "probe": 1,
+              "mem_mb": 395.5,
+              "cpu_pct": 12.39
+            },
+            {
+              "probe": 2,
+              "mem_mb": 395.6,
+              "cpu_pct": 12.79
+            },
+            {
+              "probe": 3,
+              "mem_mb": 395.5,
+              "cpu_pct": 13.19
+            },
+            {
+              "probe": 4,
+              "mem_mb": 395.3,
+              "cpu_pct": 13.74
+            },
+            {
+              "probe": 5,
+              "mem_mb": 395.5,
+              "cpu_pct": 17.56
+            },
+            {
+              "probe": 6,
+              "mem_mb": 395.2,
+              "cpu_pct": 12.82
+            },
+            {
+              "probe": 7,
+              "mem_mb": 395.2,
+              "cpu_pct": 90.3
+            },
+            {
+              "probe": 8,
+              "mem_mb": 394.8,
+              "cpu_pct": 13.24
+            },
+            {
+              "probe": 9,
+              "mem_mb": 394.8,
+              "cpu_pct": 13.5
+            },
+            {
+              "probe": 10,
+              "mem_mb": 394.6,
+              "cpu_pct": 15.06
+            }
+          ]
+        }
       }
     }
   }
